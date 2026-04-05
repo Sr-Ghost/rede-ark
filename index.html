@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rede Ark - Ecossistema de Franquias Digitais</title>
+  <link rel="icon" href="https://i.imgur.com/fnmSpc6.png" type="image/png" />
+  <meta name="description" content="A rede de franquias e soluções digitais mais completa e inovadora do Brasil. Assinaturas, automações, engajamento social, gaming e oportunidades profissionais." />
+  <meta name="author" content="Rede Ark" />
+  <meta name="keywords" content="rede ark, franquias digitais, arkano store, arkodex, ark social, arksteam, ark staff, soluções digitais" />
+  <meta property="og:title" content="Rede Ark - Ecossistema de Franquias Digitais" />
+  <meta property="og:description" content="A rede de franquias e soluções digitais mais completa e inovadora do Brasil." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://i.imgur.com/XgNSBXM.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rede Ark" />
+  <meta name="twitter:description" content="A rede de franquias e soluções digitais mais completa e inovadora do Brasil." />
+  <meta name="twitter:image" content="https://i.imgur.com/XgNSBXM.png" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+  <link rel="dns-prefetch" href="https://i.imgur.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #07070d;
+      --bg-card: #0f0f1a;
+      --bg-card2: #13131f;
+      --border: rgba(255,255,255,0.06);
+      --border-hover: rgba(139,92,246,0.4);
+      --text: #f0f0ff;
+      --text-muted: #8888aa;
+      --text-dim: #55556a;
+      --purple: #8b5cf6;
+      --purple-light: #a78bfa;
+      --blue: #3b82f6;
+      --blue-light: #60a5fa;
+      --yellow: #f59e0b;
+      --yellow-light: #fcd34d;
+      --red: #ef4444;
+      --red-light: #f87171;
+      --white: #e5e7eb;
+      --white-light: #f9fafb;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 3px; }
+
+    /* ── CANVAS BG ── */
+    #canvas-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    /* ── PROGRESS BAR ── */
+    #progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--purple), var(--blue), var(--yellow));
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s linear;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 1.25rem;
+      left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      padding: 0 1.5rem;
+      pointer-events: none;
+      transition: top 0.4s ease;
+    }
+    nav.solid { top: 0.75rem; }
+    .nav-inner {
+      pointer-events: all;
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 0.625rem 0.75rem 0.625rem 1.5rem;
+      background: rgba(13,13,22,0.82);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 100px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+      transition: all 0.4s ease;
+    }
+    nav.solid .nav-inner {
+      background: rgba(7,7,13,0.96);
+      border-color: rgba(139,92,246,0.2);
+      box-shadow: 0 8px 40px rgba(0,0,0,0.6), 0 0 30px rgba(139,92,246,0.04);
+    }
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--purple), var(--blue), var(--yellow));
+      background-size: 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+      animation: shimmer 4s linear infinite;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: linear-gradient(90deg, var(--purple), var(--blue));
+      transition: width 0.3s;
+      border-radius: 2px;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      color: white !important;
+      padding: 0.6rem 1.4rem;
+      border-radius: 10px;
+      font-weight: 700 !important;
+      transition: all 0.3s !important;
+      box-shadow: 0 4px 20px rgba(139,92,246,0.3);
+    }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(139,92,246,0.5); }
+    .nav-cta::after { display: none !important; }
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .nav-burger span {
+      display: block;
+      width: 22px; height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .nav-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-burger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .nav-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    @media (max-width: 768px) {
+      nav { top: 0; padding: 0; }
+      .nav-inner { border-radius: 0 0 20px 20px; max-width: none; background: rgba(7,7,13,0.97); border: none; border-bottom: 1px solid var(--border); padding: 0.875rem 1.25rem; box-shadow: none; }
+      nav.solid .nav-inner { background: rgba(7,7,13,0.99); border-bottom-color: rgba(139,92,246,0.15); border-radius: 0; }
+      .nav-burger { display: flex; }
+      .nav-links {
+        position: fixed;
+        top: 0; right: -100%;
+        height: 100svh;
+        width: min(300px, 85vw);
+        background: rgba(8,8,16,0.99);
+        backdrop-filter: blur(28px);
+        -webkit-backdrop-filter: blur(28px);
+        flex-direction: column;
+        padding: 5rem 2rem 2rem;
+        gap: 0.375rem;
+        z-index: 1001;
+        border-left: 1px solid var(--border);
+        display: flex;
+        transition: right 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        align-items: stretch;
+      }
+      .nav-links.open { right: 0; }
+      .nav-links li a { font-size: 1.05rem; padding: 0.875rem 1rem; border-radius: 12px; display: block; }
+      .nav-links li a::after { display: none; }
+      .nav-cta { text-align: center !important; border-radius: 12px !important; margin-top: 0.5rem; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 7rem 2rem 4rem;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(139,92,246,0.2) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 70%, rgba(59,130,246,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 50% at 10% 80%, rgba(245,158,11,0.1) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid rgba(139,92,246,0.4);
+      border-radius: 100px;
+      background: rgba(139,92,246,0.08);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--purple-light);
+      margin-bottom: 2rem;
+      backdrop-filter: blur(10px);
+      animation: fadeUp 0.7s ease both;
+    }
+    .hero-badge .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--purple);
+      animation: blink 2s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-bottom: 1.25rem;
+      background: linear-gradient(135deg, var(--purple) 0%, var(--blue) 35%, var(--yellow) 65%, var(--red) 100%);
+      background-size: 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeUp 0.7s 0.1s ease both, gradientFlow 8s ease infinite;
+      filter: drop-shadow(0 0 60px rgba(139,92,246,0.4));
+    }
+    @keyframes gradientFlow { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    .hero-sub {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1rem;
+      animation: fadeUp 0.7s 0.2s ease both;
+      opacity: 0.9;
+    }
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 4rem;
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+    .btn-main {
+      padding: 0.9rem 2.2rem;
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      color: white;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s;
+      box-shadow: 0 8px 30px rgba(139,92,246,0.4);
+    }
+    .btn-main:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(139,92,246,0.5); }
+    .btn-ghost {
+      padding: 0.9rem 2.2rem;
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s;
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.08); border-color: rgba(139,92,246,0.4); transform: translateY(-3px); }
+
+    /* hero stats */
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.5s ease both;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-stat-label { font-size: 0.8rem; color: var(--text-dim); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+    @keyframes fadeUp { from { opacity:0; transform: translateY(24px); } to { opacity:1; transform: translateY(0); } }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(139,92,246,0.3), rgba(59,130,246,0.2), transparent);
+      margin: 0 2rem;
+      position: relative;
+    }
+    .divider::before {
+      content: '';
+      position: absolute;
+      top: -3px; left: 50%;
+      transform: translateX(-50%);
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--purple);
+      box-shadow: 0 0 10px rgba(139,92,246,0.9), 0 0 22px rgba(139,92,246,0.4);
+    }
+
+    /* ── SECTION HEADER ── */
+    .section { position: relative; z-index: 1; padding: 6rem 2rem; }
+    .sec-head { text-align: center; margin-bottom: 4rem; }
+    .sec-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--purple-light);
+      padding: 0.4rem 1rem;
+      border: 1px solid rgba(139,92,246,0.3);
+      border-radius: 100px;
+      background: rgba(139,92,246,0.07);
+      margin-bottom: 1.25rem;
+    }
+    .sec-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      background: linear-gradient(180deg, var(--text) 0%, rgba(240,240,255,0.6) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .sec-sub {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* ── FRANCHISE CARDS ── */
+    .franchise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 1.5rem;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .fcard {
+      border-radius: 24px;
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .fcard::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--c1), var(--c2));
+      opacity: 0.8;
+    }
+    .fcard::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 70% 20%, rgba(var(--cr), 0.06) 0%, transparent 60%);
+      pointer-events: none;
+      transition: opacity 0.5s;
+      opacity: 0;
+    }
+    .fcard:hover { transform: translateY(-10px); border-color: rgba(var(--cr), 0.3); animation: cardGlow 2.5s ease-in-out infinite; }
+    @keyframes cardGlow {
+      0%,100% { box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(var(--cr),0.3), 0 0 40px rgba(var(--cr),0.06); }
+      50% { box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(var(--cr),0.55), 0 0 80px rgba(var(--cr),0.18); }
+    }
+    .fcard:hover::after { opacity: 1; }
+
+    .fcard.purple { --c1: #8b5cf6; --c2: #a78bfa; --cr: 139,92,246; }
+    .fcard.blue   { --c1: #3b82f6; --c2: #60a5fa; --cr: 59,130,246; }
+    .fcard.yellow { --c1: #f59e0b; --c2: #fcd34d; --cr: 245,158,11; }
+    .fcard.red    { --c1: #ef4444; --c2: #f87171; --cr: 239,68,68; }
+    .fcard.white  { --c1: #e5e7eb; --c2: #f9fafb; --cr: 229,231,235; }
+    .fcard.white .fbtn-primary { color: #0a0a0f; }
+    .franchise-grid .fcard:nth-child(1) { transition-delay: 0s; }
+    .franchise-grid .fcard:nth-child(2) { transition-delay: 0.12s; }
+    .franchise-grid .fcard:nth-child(3) { transition-delay: 0.24s; }
+    .franchise-grid .fcard:nth-child(4) { transition-delay: 0.36s; }
+    .franchise-grid .fcard:nth-child(5) { transition-delay: 0.48s; }
+
+    .fcard-banner {
+      display: block;
+      width: calc(100% + 5rem);
+      margin: -2.5rem -2.5rem 1.75rem;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 22px 22px 0 0;
+      transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .fcard:hover .fcard-banner { transform: scale(1.03); }
+
+    .fcard-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .fcard-logo-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+    .fcard-logo-wrap::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(var(--cr), 0.3), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .fcard:hover .fcard-logo-wrap::after { opacity: 1; }
+    .fcard-logo {
+      width: 72px; height: 72px;
+      object-fit: contain;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      padding: 0.75rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .fcard:hover .fcard-logo { transform: scale(1.1) rotate(6deg); }
+    .fcard-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--c1), var(--c2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.02em;
+    }
+    .fcard-type {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 2px;
+    }
+    .fcard-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .fcard-desc strong { color: var(--c1); font-weight: 700; }
+    .fcard-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .ftag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.3rem 0.85rem;
+      border-radius: 100px;
+      border: 1px solid rgba(var(--cr), 0.35);
+      color: var(--text-muted);
+      background: rgba(var(--cr), 0.05);
+      transition: all 0.25s;
+    }
+    .ftag:hover { background: rgba(var(--cr), 0.15); color: var(--text); transform: translateY(-1px); }
+    .fcard-btns {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+    .fbtn {
+      flex: 1;
+      min-width: 120px;
+      padding: 0.8rem 1.5rem;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-decoration: none;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      position: relative;
+      overflow: hidden;
+    }
+    .fbtn-primary {
+      background: linear-gradient(135deg, var(--c1), var(--c2));
+      color: white;
+      box-shadow: 0 4px 20px rgba(var(--cr), 0.3);
+    }
+    .fbtn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(var(--cr), 0.45); filter: brightness(1.1); }
+    .fbtn-secondary {
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      border: 1px solid rgba(var(--cr), 0.25);
+    }
+    .fbtn-secondary:hover { background: rgba(var(--cr), 0.1); border-color: rgba(var(--cr), 0.5); transform: translateY(-3px); }
+
+    /* ── FEATURES ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .feat {
+      padding: 2rem;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+    .feat::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--purple), var(--blue));
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .feat:hover { transform: translateY(-6px); border-color: var(--border-hover); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+    .feat:hover::before { opacity: 1; }
+    .feat-icon {
+      font-size: 2.25rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .feat-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      color: var(--text);
+    }
+    .feat-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* ── STATS ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .stat-box {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s;
+    }
+    .stat-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--sc), var(--sc2));
+    }
+    .stat-box:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.75rem;
+      font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--sc), var(--sc2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+    .stat-lbl {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+    }
+
+    /* ── TRUST BAND ── */
+    .trust-band {
+      position: relative;
+      z-index: 1;
+      padding: 5rem 2rem;
+      background: linear-gradient(135deg, rgba(139,92,246,0.04), rgba(59,130,246,0.04));
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 3rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .trust-item { text-align: center; }
+    .trust-icon-wrap {
+      width: 72px; height: 72px;
+      margin: 0 auto 1.25rem;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(139,92,246,0.1), rgba(59,130,246,0.1));
+      border: 1px solid rgba(139,92,246,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      transition: all 0.4s;
+    }
+    .trust-item:hover .trust-icon-wrap {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(139,92,246,0.25);
+      background: linear-gradient(135deg, rgba(139,92,246,0.2), rgba(59,130,246,0.2));
+    }
+    .trust-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+    .trust-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* ── TESTIMONIALS ── */
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .tcard {
+      padding: 2rem;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      position: relative;
+      transition: all 0.4s;
+    }
+    .tcard::before {
+      content: '"';
+      position: absolute;
+      top: 1rem; left: 1.5rem;
+      font-size: 4rem;
+      font-family: Georgia, serif;
+      color: rgba(139,92,246,0.15);
+      line-height: 1;
+    }
+    .tcard:hover { transform: translateY(-6px); border-color: var(--border-hover); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+    .ttext { font-size: 0.95rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 1.5rem; position: relative; z-index: 1; }
+    .tauthor { display: flex; align-items: center; gap: 0.875rem; }
+    .tavatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.1rem; color: white;
+      flex-shrink: 0;
+    }
+    .tname { font-weight: 700; font-size: 0.95rem; color: var(--text); }
+    .trole { font-size: 0.8rem; color: var(--text-dim); margin-top: 1px; }
+    .trating { color: var(--yellow); font-size: 0.85rem; margin-top: 3px; }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 2rem;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(139,92,246,0.06), rgba(59,130,246,0.06));
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .cta-banner-inner { max-width: 700px; margin: 0 auto; }
+    .cta-banner h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+    .cta-banner p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 5rem 2rem 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 4rem;
+    }
+    @media (max-width: 900px) {
+      /* 1 — um card por linha */
+      .franchise-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      /* 5 — ocultar colunas de nav/comunidade/franquias no footer */
+      .footer-col { display: none; }
+      /* 2 — banner mais curto com fade + header sobreposto */
+      .fcard-banner {
+        height: 110px;
+        margin-bottom: 0;
+        -webkit-mask-image: linear-gradient(to bottom, black 48%, transparent 100%);
+        mask-image: linear-gradient(to bottom, black 48%, transparent 100%);
+      }
+      .fcard-header {
+        margin-top: -2.25rem;
+        position: relative;
+        z-index: 1;
+        gap: 0.75rem;
+        margin-bottom: 0.875rem;
+      }
+      .fcard-logo { width: 54px; height: 54px; padding: 0.6rem; }
+      .fcard-name { font-size: 1.35rem; }
+      /* 3 — ocultar descrição */
+      .fcard-desc { display: none; }
+    }
+    @media (max-width: 560px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; }
+      /* 4 — botões lado a lado */
+      .fcard-btns { flex-direction: row; gap: 0.625rem; }
+      .fbtn { min-width: 0; flex: 1; font-size: 0.82rem; padding: 0.7rem 0.6rem; letter-spacing: 0; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+    }
+    .footer-brand-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--purple), var(--blue), var(--yellow));
+      background-size: 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 4s linear infinite;
+      display: block;
+      margin-bottom: 0.875rem;
+    }
+    .footer-brand-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+    .footer-discord-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+    .footer-discord-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.875rem;
+      border-radius: 8px;
+      background: rgba(139,92,246,0.08);
+      border: 1px solid rgba(139,92,246,0.22);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.25s;
+    }
+    .footer-discord-btn:hover { background: rgba(139,92,246,0.18); color: var(--text); border-color: rgba(139,92,246,0.5); transform: translateY(-2px); }
+    .footer-col h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-dim);
+      margin-bottom: 1.25rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.7rem; }
+    .footer-col ul li a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.25s;
+      display: inline-block;
+    }
+    .footer-col ul li a:hover { color: var(--text); transform: translateX(4px); }
+    .footer-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-copy { font-size: 0.85rem; color: var(--text-dim); }
+    .footer-copy strong {
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .footer-badge {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      padding: 0.3rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+    }
+
+    /* ── SCROLL TOP ── */
+    #scrolltop {
+      position: fixed;
+      bottom: 1.75rem;
+      right: 1.75rem;
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: rgba(13,13,22,0.92);
+      color: white;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s, transform 0.3s;
+      z-index: 999;
+      border: none;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+    #scrolltop.show { opacity: 1; pointer-events: all; }
+    #scrolltop:hover { transform: translateY(-3px); }
+    .scrolltop-svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+    #ring-arc { transition: stroke-dashoffset 0.1s linear; }
+    .scrolltop-icon { position: relative; z-index: 1; }
+
+    /* ── HERO ORBS ── */
+    .hero-orb { position: absolute; border-radius: 50%; pointer-events: none; }
+    .hero-orb-1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 70%); top: -10%; left: -5%; animation: orbFloat1 20s ease-in-out infinite; }
+    .hero-orb-2 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(59,130,246,0.09) 0%, transparent 70%); top: 20%; right: -5%; animation: orbFloat2 24s ease-in-out infinite; }
+    .hero-orb-3 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(245,158,11,0.06) 0%, transparent 70%); bottom: 0; left: 30%; animation: orbFloat3 28s ease-in-out infinite; }
+    @keyframes orbFloat1 { 0%,100%{transform:translate(0,0);}  33%{transform:translate(40px,-50px);}  66%{transform:translate(-30px,30px);} }
+    @keyframes orbFloat2 { 0%,100%{transform:translate(0,0);}  33%{transform:translate(-50px,40px);} 66%{transform:translate(30px,-30px);} }
+    @keyframes orbFloat3 { 0%,100%{transform:translate(0,0);}  50%{transform:translate(20px,-40px);} }
+
+    /* ── CUSTOM CURSOR ── */
+    .cursor-dot, .cursor-ring { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 99996; border-radius: 50%; transform: translate(-50%,-50%); }
+    .cursor-dot { width: 5px; height: 5px; background: var(--purple); }
+    .cursor-ring { width: 30px; height: 30px; border: 1.5px solid rgba(139,92,246,0.45); transition: width 0.25s, height 0.25s, border-color 0.25s; }
+    .cursor-ring.hover { width: 50px; height: 50px; border-color: rgba(139,92,246,0.7); }
+    @media (pointer: coarse) { .cursor-dot, .cursor-ring { display: none; } }
+
+    /* ── SCROLLSPY ── */
+    .nav-links a.nav-active { color: var(--text) !important; }
+    .nav-links a.nav-active::after { width: 100% !important; }
+
+    /* ── MODAL ── */
+    .fcard-modal { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 1.5rem; background: rgba(0,0,0,0.82); backdrop-filter: blur(14px); opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; }
+    .fcard-modal.open { opacity: 1; visibility: visible; }
+    .fcard-modal-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 24px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; position: relative; transform: scale(0.92) translateY(20px); transition: transform 0.35s cubic-bezier(0.23,1,0.32,1); scrollbar-width: none; }
+    .fcard-modal-box::-webkit-scrollbar { display: none; }
+    .fcard-modal.open .fcard-modal-box { transform: scale(1) translateY(0); }
+    .fcard-modal-banner { width: 100%; height: 185px; object-fit: cover; display: block; border-radius: 24px 24px 0 0; }
+    .fcard-modal-close { position: absolute; top: 0.875rem; right: 0.875rem; width: 34px; height: 34px; border-radius: 50%; background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.1); color: var(--text); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; z-index: 2; transition: background 0.2s; }
+    .fcard-modal-close:hover { background: rgba(255,255,255,0.12); }
+    .fcard-modal-body { padding: 1.75rem; }
+    .fcard-modal-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+    .fcard-modal-logo { width: 52px; height: 52px; object-fit: contain; background: rgba(255,255,255,0.05); border-radius: 12px; padding: 0.5rem; flex-shrink: 0; }
+    .fcard-modal-name { font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; }
+    .fcard-modal-type { color: var(--text-muted); font-size: 0.82rem; margin-top: 0.2rem; }
+    .fcard-modal-desc { color: var(--text-muted); font-size: 0.9rem; line-height: 1.8; margin-bottom: 1.25rem; }
+    .fcard-modal-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .fcard-modal-btns { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+    /* ── TESTIMONIALS CAROUSEL (mobile) ── */
+    @media (max-width: 768px) {
+      .testi-grid { display: flex !important; grid-template-columns: none !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1.25rem; padding-bottom: 1rem; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .testi-grid::-webkit-scrollbar { display: none; }
+      .tcard { scroll-snap-align: start; flex: 0 0 85vw; min-width: 0; }
+    }
+
+    /* ── TOAST ── */
+    .toast { position: fixed; bottom: 5.5rem; right: 1.5rem; z-index: 9990; background: var(--bg-card2); border: 1px solid rgba(139,92,246,0.3); border-radius: 14px; padding: 1rem 1.25rem; display: flex; align-items: flex-start; gap: 0.875rem; box-shadow: 0 10px 40px rgba(0,0,0,0.5); transform: translateX(calc(100% + 2rem)); opacity: 0; transition: all 0.45s cubic-bezier(0.23,1,0.32,1); pointer-events: none; max-width: 300px; }
+    .toast.show { transform: translateX(0); opacity: 1; pointer-events: all; }
+    .toast-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .toast-text { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+    .toast-text strong { color: var(--text); display: block; font-size: 0.875rem; margin-bottom: 0.2rem; }
+    .toast-close { background: none; border: none; color: var(--text-dim); cursor: pointer; font-size: 1rem; padding: 0; flex-shrink: 0; line-height: 1; margin-left: auto; align-self: flex-start; transition: color 0.2s; }
+    .toast-close:hover { color: var(--text); }
+    @media (max-width: 900px) { .toast { bottom: 5rem; right: 0.75rem; max-width: calc(100vw - 1.5rem); } }
+
+    /* ── SOCIAL PROOF ── */
+    .social-proof { position: fixed; bottom: 5.5rem; left: 1.5rem; z-index: 9989; background: var(--bg-card2); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 0.75rem 1rem; display: flex; align-items: center; gap: 0.75rem; box-shadow: 0 8px 32px rgba(0,0,0,0.4); transform: translateX(calc(-100% - 2rem)); opacity: 0; transition: all 0.45s cubic-bezier(0.23,1,0.32,1); pointer-events: none; max-width: 270px; }
+    .social-proof.show { transform: translateX(0); opacity: 1; }
+    .sp-avatar { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--blue)); display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; color: white; flex-shrink: 0; }
+    .sp-text { font-size: 0.77rem; color: var(--text-muted); line-height: 1.4; }
+    .sp-text strong { color: var(--text); }
+    .sp-dot { width: 6px; height: 6px; border-radius: 50%; background: #10b981; flex-shrink: 0; box-shadow: 0 0 6px rgba(16,185,129,0.7); }
+    @media (max-width: 900px) { .social-proof { display: none; } }
+
+    /* ── PROMO BAR ── */
+    .promo-bar { position: relative; z-index: 1001; background: linear-gradient(90deg, rgba(139,92,246,0.12), rgba(59,130,246,0.12)); border-bottom: 1px solid rgba(139,92,246,0.18); padding: 0.55rem 3rem 0.55rem 1.5rem; display: flex; align-items: center; justify-content: center; }
+    .promo-text { font-size: 0.8rem; color: var(--text-muted); text-align: center; }
+    .promo-text strong { color: var(--text); }
+    .promo-timer { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--purple-light); letter-spacing: 1px; }
+    .promo-close-btn { position: absolute; right: 1rem; background: none; border: none; color: var(--text-dim); cursor: pointer; font-size: 0.9rem; padding: 0.25rem; line-height: 1; transition: color 0.2s; }
+    .promo-close-btn:hover { color: var(--text); }
+    .promo-bar.hidden { display: none; }
+    @media (max-width: 768px) { .promo-bar { margin-top: 56px; font-size: 0.72rem; } }
+
+    /* ── GRAIN TEXTURE ── */
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      pointer-events: none;
+      z-index: 9997;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.028;
+    }
+
+    /* ── SPLASH ── */
+    #splash { position: fixed; inset: 0; z-index: 99999; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.7s ease, visibility 0.7s ease; }
+    #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .splash-logo { font-family: 'Space Grotesk', sans-serif; font-size: 2.5rem; font-weight: 900; background: linear-gradient(135deg, var(--purple), var(--blue), var(--yellow)); background-size: 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: shimmer 2s linear infinite; }
+    .splash-sub { font-size: 0.78rem; color: var(--text-dim); margin-top: 0.5rem; letter-spacing: 3px; text-transform: uppercase; }
+    .splash-bar { width: 180px; height: 2px; background: rgba(255,255,255,0.07); border-radius: 100px; margin-top: 2.5rem; overflow: hidden; }
+    .splash-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--purple), var(--blue), var(--yellow)); border-radius: 100px; animation: splashLoad 1.6s cubic-bezier(0.4,0,0.2,1) forwards; }
+    @keyframes splashLoad { 0% { width: 0; } 100% { width: 100%; } }
+
+    /* ── TICKER ── */
+    .ticker-wrap { overflow: hidden; width: 100%; padding: 1.75rem 0; background: rgba(255,255,255,0.012); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); position: relative; z-index: 1; cursor: default; }
+    .ticker-wrap::before, .ticker-wrap::after { content: ''; position: absolute; top: 0; bottom: 0; width: 80px; z-index: 2; pointer-events: none; }
+    .ticker-wrap::before { left: 0; background: linear-gradient(to right, var(--bg), transparent); }
+    .ticker-wrap::after { right: 0; background: linear-gradient(to left, var(--bg), transparent); }
+    .ticker-track { display: flex; gap: 3.5rem; width: max-content; animation: tickerScroll 28s linear infinite; }
+    .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+    .ticker-item { display: flex; align-items: center; gap: 0.75rem; white-space: nowrap; }
+    .ticker-logo { width: 28px; height: 28px; object-fit: contain; opacity: 0.8; }
+    .ticker-name { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+    .ticker-sep { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,0.12); }
+    @keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── COMO FUNCIONA ── */
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+    .step {
+      text-align: center; padding: 2.5rem 1.75rem;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 20px; position: relative; overflow: hidden;
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+    .step:hover { transform: translateY(-6px); border-color: rgba(139,92,246,0.28); }
+    .step-num { position: absolute; top: 1.25rem; right: 1.25rem; font-family: 'Space Grotesk', sans-serif; font-size: 4rem; font-weight: 900; color: rgba(255,255,255,0.04); line-height: 1; }
+    .step-icon { font-size: 2.5rem; margin-bottom: 1.25rem; display: block; }
+    .step h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .step p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.75; }
+    .step::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--purple), var(--blue)); opacity: 0; transition: opacity 0.35s; }
+    .step:hover::after { opacity: 1; }
+    @media (max-width: 768px) { .steps-grid { grid-template-columns: 1fr; } }
+
+    /* ── FAQ ── */
+    .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.75rem; }
+    .faq-item { border: 1px solid var(--border); border-radius: 14px; background: var(--bg-card); overflow: hidden; transition: border-color 0.3s; }
+    .faq-item.open { border-color: rgba(139,92,246,0.35); }
+    .faq-q { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 1.5rem; background: none; border: none; color: var(--text); font-size: 0.975rem; font-weight: 600; cursor: pointer; text-align: left; gap: 1rem; font-family: 'Inter', sans-serif; }
+    .faq-icon { font-size: 1.35rem; color: var(--purple); transition: transform 0.35s cubic-bezier(0.23,1,0.32,1); flex-shrink: 0; line-height: 1; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.45s cubic-bezier(0.23,1,0.32,1); }
+    .faq-a p { padding: 0 1.5rem 1.25rem; font-size: 0.9rem; color: var(--text-muted); line-height: 1.8; }
+
+    /* ── NAV OVERLAY ── */
+    .nav-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.65); opacity: 0; pointer-events: none; z-index: 999; transition: opacity 0.35s ease; }
+    .nav-overlay.show { opacity: 1; pointer-events: all; }
+
+    /* ── TYPEWRITER CURSOR ── */
+    .hero-sub::after { content: '|'; animation: blink 1s step-end infinite; color: var(--purple); margin-left: 2px; }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+
+    /* ── BOTTOM BAR ── */
+    .bottom-bar { display: none; }
+    @media (max-width: 900px) {
+      .bottom-bar {
+        display: flex; position: fixed; bottom: 0; left: 0; right: 0;
+        z-index: 990; background: rgba(9,9,18,0.97); backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px); border-top: 1px solid var(--border);
+        padding: 0.5rem 0.5rem max(0.5rem, env(safe-area-inset-bottom));
+      }
+      .bb-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.3rem; padding: 0.35rem 0.25rem; text-decoration: none; color: var(--text-muted); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; border-radius: 10px; transition: color 0.2s, background 0.2s; }
+      .bb-item:active { background: rgba(255,255,255,0.06); color: var(--text); }
+      .bb-logo { width: 24px; height: 24px; object-fit: contain; }
+      body { padding-bottom: 64px; }
+    }
+
+    /* ── REVEAL ANIMATION ── */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
+      #canvas-bg { display: none; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <span class="splash-logo">REDE ARK</span>
+  <span class="splash-sub">Ecossistema Digital</span>
+  <div class="splash-bar"><div class="splash-fill"></div></div>
+</div>
+
+<div id="progress"></div>
+<canvas id="canvas-bg"></canvas>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#home">REDE ARK</a>
+    <button class="nav-burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navlinks">
+      <li><a href="#home">Início</a></li>
+      <li><a href="#franquias">Franquias</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#franquias" class="nav-cta">Explorar</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="nav-overlay" id="nav-overlay"></div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Ecossistema de Franquias Digitais
+    </div>
+    <h1 class="hero-title">REDE ARK</h1>
+    <p class="hero-sub">O Futuro das Soluções Digitais</p>
+    <p class="hero-desc">
+      Conectamos você ao melhor ecossistema de franquias digitais do Brasil — assinaturas, automações, engajamento social, gaming e muito mais.
+    </p>
+    <div class="hero-btns">
+      <a href="#franquias" class="btn-main">
+        Ver Franquias
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#sobre" class="btn-ghost">
+        Sobre a Rede
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num" data-target="50000" id="s1">0</div>
+        <div class="hero-stat-label">Clientes Ativos</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">5</div>
+        <div class="hero-stat-label">Franquias</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">24/7</div>
+        <div class="hero-stat-label">Suporte</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" data-target="99.9" id="s2">0</div>
+        <div class="hero-stat-label">Uptime %</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <div class="ticker-item"><img src="https://i.imgur.com/fnmSpc6.png" class="ticker-logo" alt="" /><span class="ticker-name">Arkano Store</span></div>
+    <div class="ticker-sep"></div>
+    <div class="ticker-item"><img src="https://i.imgur.com/d2vF402.png" class="ticker-logo" alt="" /><span class="ticker-name">ArkodeX</span></div>
+    <div class="ticker-sep"></div>
+    <div class="ticker-item"><img src="https://i.imgur.com/3oYqKOt.png" class="ticker-logo" alt="" /><span class="ticker-name">Ark Social</span></div>
+    <div class="ticker-sep"></div>
+    <div class="ticker-item"><img src="https://i.imgur.com/TlicuR2.png" class="ticker-logo" alt="" /><span class="ticker-name">ArkSteam</span></div>
+    <div class="ticker-sep"></div>
+    <div class="ticker-item"><img src="https://i.imgur.com/MjNP1r4.png" class="ticker-logo" alt="" /><span class="ticker-name">Ark Staff</span></div>
+    <div class="ticker-sep"></div>
+    <div class="ticker-item"><img src="https://i.imgur.com/fnmSpc6.png" class="ticker-logo" alt="" /><span class="ticker-name">Arkano Store</span></div>
+    <div class="ticker-sep"></div>
+    <div class="ticker-item"><img src="https://i.imgur.com/d2vF402.png" class="ticker-logo" alt="" /><span class="ticker-name">ArkodeX</span></div>
+    <div class="ticker-sep"></div>
+    <div class="ticker-item"><img src="https://i.imgur.com/3oYqKOt.png" class="ticker-logo" alt="" /><span class="ticker-name">Ark Social</span></div>
+    <div class="ticker-sep"></div>
+    <div class="ticker-item"><img src="https://i.imgur.com/TlicuR2.png" class="ticker-logo" alt="" /><span class="ticker-name">ArkSteam</span></div>
+    <div class="ticker-sep"></div>
+    <div class="ticker-item"><img src="https://i.imgur.com/MjNP1r4.png" class="ticker-logo" alt="" /><span class="ticker-name">Ark Staff</span></div>
+    <div class="ticker-sep"></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- FRANCHISES -->
+<section class="section" id="franquias">
+  <div class="sec-head reveal">
+    <div class="sec-label">Nossas Franquias</div>
+    <h2 class="sec-title">Ecossistema Completo</h2>
+    <p class="sec-sub">Explore nosso portfólio de franquias especializadas, cada uma projetada para atender suas necessidades digitais com excelência.</p>
+  </div>
+
+  <div class="franchise-grid">
+
+    <!-- Arkano Store -->
+    <div class="fcard purple reveal">
+      <img src="https://i.imgur.com/XgNSBXM.png" alt="Arkano Store Banner" class="fcard-banner" loading="lazy" />
+      <div class="fcard-header">
+        <div class="fcard-logo-wrap">
+          <img src="https://i.imgur.com/fnmSpc6.png" alt="Arkano Store" class="fcard-logo" />
+        </div>
+        <div>
+          <div class="fcard-name">Arkano Store</div>
+          <div class="fcard-type">Loja Premium</div>
+        </div>
+      </div>
+      <p class="fcard-desc">
+        A loja mais completa de assinaturas premium, servidores Discord personalizados, programas profissionais e cursos especializados.
+      </p>
+      <div class="fcard-tags">
+        <span class="ftag">Assinaturas</span>
+        <span class="ftag">Discord</span>
+        <span class="ftag">Programas</span>
+        <span class="ftag">Cursos</span>
+        <span class="ftag">Premium</span>
+      </div>
+      <div class="fcard-btns">
+        <a href="https://dcd.gg/arkano" target="_blank" class="fbtn fbtn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+          Discord
+        </a>
+        <a href="https://arkanostore.com.br" target="_blank" class="fbtn fbtn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+          Site
+        </a>
+      </div>
+    </div>
+
+    <!-- ArkodeX -->
+    <div class="fcard blue reveal">
+      <img src="https://i.imgur.com/8n13gJ5.png" alt="ArkodeX Banner" class="fcard-banner" loading="lazy" />
+      <div class="fcard-header">
+        <div class="fcard-logo-wrap">
+          <img src="https://i.imgur.com/d2vF402.png" alt="ArkodeX" class="fcard-logo" />
+        </div>
+        <div>
+          <div class="fcard-name">ArkodeX</div>
+          <div class="fcard-type">Bots & Automações</div>
+        </div>
+      </div>
+      <p class="fcard-desc">
+        Especialistas em bots inteligentes e automações de ponta. Transforme seus processos com soluções automatizadas e integrações avançadas.
+      </p>
+      <div class="fcard-tags">
+        <span class="ftag">Bots</span>
+        <span class="ftag">Automações</span>
+        <span class="ftag">APIs</span>
+        <span class="ftag">Integração</span>
+        <span class="ftag">IA</span>
+      </div>
+      <div class="fcard-btns">
+        <a href="https://dcd.gg/arkodex" target="_blank" class="fbtn fbtn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+          Discord
+        </a>
+        <a href="https://arkodex.com.br" target="_blank" class="fbtn fbtn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+          Site
+        </a>
+      </div>
+    </div>
+
+    <!-- Ark Social -->
+    <div class="fcard yellow reveal">
+      <img src="https://i.imgur.com/07RoLpz.png" alt="Ark Social Banner" class="fcard-banner" loading="lazy" />
+      <div class="fcard-header">
+        <div class="fcard-logo-wrap">
+          <img src="https://i.imgur.com/3oYqKOt.png" alt="Ark Social" class="fcard-logo" />
+        </div>
+        <div>
+          <div class="fcard-name">Ark Social</div>
+          <div class="fcard-type">Engajamento Digital</div>
+        </div>
+      </div>
+      <p class="fcard-desc">
+        Potencialize sua presença digital com engajamento autêntico. Seguidores reais, curtidas orgânicas e crescimento sustentável nas redes sociais.
+      </p>
+      <div class="fcard-tags">
+        <span class="ftag">Engajamento</span>
+        <span class="ftag">Seguidores</span>
+        <span class="ftag">Curtidas</span>
+        <span class="ftag">Visualizações</span>
+        <span class="ftag">Marketing</span>
+      </div>
+      <div class="fcard-btns">
+        <a href="https://discord.gg/6K3hY9PzJJ" target="_blank" class="fbtn fbtn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+
+    <!-- ArkSteam -->
+    <div class="fcard red reveal">
+      <img src="https://i.imgur.com/zw2k4N6.png" alt="ArkSteam Banner" class="fcard-banner" loading="lazy" />
+      <div class="fcard-header">
+        <div class="fcard-logo-wrap">
+          <img src="https://i.imgur.com/TlicuR2.png" alt="ArkSteam" class="fcard-logo" />
+        </div>
+        <div>
+          <div class="fcard-name">ArkSteam</div>
+          <div class="fcard-type">Gaming & Steam</div>
+        </div>
+      </div>
+      <p class="fcard-desc">
+        Sua fonte confiável para contas Steam verificadas, keys originais de jogos AAA, gift cards e produtos gaming autênticos com entrega imediata.
+      </p>
+      <div class="fcard-tags">
+        <span class="ftag">Contas Steam</span>
+        <span class="ftag">Keys</span>
+        <span class="ftag">Jogos</span>
+        <span class="ftag">Gift Cards</span>
+        <span class="ftag">Gaming</span>
+      </div>
+      <div class="fcard-btns">
+        <a href="https://discord.gg/ffGURxpj73" target="_blank" class="fbtn fbtn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+          Discord
+        </a>
+        <a href="https://arksteam.mginex.site" target="_blank" class="fbtn fbtn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+          Site
+        </a>
+      </div>
+    </div>
+
+    <!-- Ark Staff -->
+    <div class="fcard white reveal">
+      <img src="https://i.imgur.com/t2L47BN.png" alt="Ark Staff Banner" class="fcard-banner" loading="lazy" />
+      <div class="fcard-header">
+        <div class="fcard-logo-wrap">
+          <img src="https://i.imgur.com/MjNP1r4.png" alt="Ark Staff" class="fcard-logo" />
+        </div>
+        <div>
+          <div class="fcard-name">Ark Staff</div>
+          <div class="fcard-type">Trabalho & Carreira</div>
+        </div>
+      </div>
+      <p class="fcard-desc">
+        Central de oportunidades profissionais da Rede Ark. Vagas exclusivas, recrutamento transparente e crescimento de carreira no mercado digital.
+      </p>
+      <div class="fcard-tags">
+        <span class="ftag">Vagas</span>
+        <span class="ftag">Recrutamento</span>
+        <span class="ftag">Equipe</span>
+        <span class="ftag">Oportunidades</span>
+        <span class="ftag">Carreira</span>
+      </div>
+      <div class="fcard-btns">
+        <a href="https://discord.gg/XdcugS7z6h" target="_blank" class="fbtn fbtn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STATS -->
+<section class="section" id="sobre">
+  <div class="sec-head reveal">
+    <div class="sec-label">Números</div>
+    <h2 class="sec-title">Rede Ark em Dados</h2>
+    <p class="sec-sub">Resultados que comprovam nossa excelência e o tamanho do nosso ecossistema digital.</p>
+  </div>
+  <div class="stats-row">
+    <div class="stat-box reveal" style="--sc:#8b5cf6;--sc2:#a78bfa;">
+      <div class="stat-num" data-target="50000">0</div>
+      <div class="stat-lbl">Clientes Ativos</div>
+    </div>
+    <div class="stat-box reveal" style="--sc:#3b82f6;--sc2:#60a5fa;">
+      <div class="stat-num" data-target="99.9">0</div>
+      <div class="stat-lbl">Uptime %</div>
+    </div>
+    <div class="stat-box reveal" style="--sc:#f59e0b;--sc2:#fcd34d;">
+      <div class="stat-num">5</div>
+      <div class="stat-lbl">Franquias</div>
+    </div>
+    <div class="stat-box reveal" style="--sc:#10b981;--sc2:#34d399;">
+      <div class="stat-num">24/7</div>
+      <div class="stat-lbl">Suporte</div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="section" style="padding-top:0;">
+  <div class="sec-head reveal">
+    <div class="sec-label">Processo</div>
+    <h2 class="sec-title">Como Funciona</h2>
+    <p class="sec-sub">Três passos simples para acessar o melhor do ecossistema Rede Ark.</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <span class="step-icon">🔍</span>
+      <h3>Escolha sua Franquia</h3>
+      <p>Explore nosso portfólio e encontre a solução ideal para suas necessidades digitais.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <span class="step-icon">💬</span>
+      <h3>Entre no Discord</h3>
+      <p>Acesse o servidor da franquia, conheça a comunidade e veja o catálogo completo.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <span class="step-icon">✅</span>
+      <h3>Aproveite</h3>
+      <p>Compre com segurança e receba acesso imediato ao seu produto digital.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAND -->
+<div class="trust-band">
+  <div class="reveal" style="text-align:center;margin-bottom:2.5rem;">
+    <div class="sec-label">Nossas Garantias</div>
+    <h2 class="sec-title">O Que Nos Comprometemos</h2>
+  </div>
+  <div class="trust-grid">
+    <div class="trust-item reveal">
+      <div class="trust-icon-wrap">🔒</div>
+      <h3 class="trust-name">Segurança Total</h3>
+      <p class="trust-desc">Transações protegidas com criptografia avançada e sistemas de segurança de ponta para garantir sua proteção.</p>
+    </div>
+    <div class="trust-item reveal">
+      <div class="trust-icon-wrap">⚡</div>
+      <h3 class="trust-name">Entrega Instantânea</h3>
+      <p class="trust-desc">Acesso imediato aos seus produtos assim que a compra for confirmada. Sem espera, sem complicações.</p>
+    </div>
+    <div class="trust-item reveal">
+      <div class="trust-icon-wrap">🎯</div>
+      <h3 class="trust-name">Qualidade Garantida</h3>
+      <p class="trust-desc">Produtos e serviços verificados e testados. 100% de satisfação garantida ou seu dinheiro de volta.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="section" style="padding-top:0;">
+  <div class="sec-head reveal">
+    <div class="sec-label">Diferenciais</div>
+    <h2 class="sec-title">Por Que Escolher a Rede Ark?</h2>
+    <p class="sec-sub">Muito mais do que produtos digitais — uma experiência completa, segura e profissional.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feat reveal">
+      <span class="feat-icon">💎</span>
+      <h3 class="feat-title">Produtos Premium</h3>
+      <p class="feat-desc">Seleção criteriosa de produtos e serviços de alta qualidade, testados e aprovados por nossa equipe especializada.</p>
+    </div>
+    <div class="feat reveal">
+      <span class="feat-icon">🛡️</span>
+      <h3 class="feat-title">Suporte Dedicado</h3>
+      <p class="feat-desc">Equipe de suporte disponível 24/7 para ajudar com qualquer dúvida. Atendimento humanizado e eficiente.</p>
+    </div>
+    <div class="feat reveal">
+      <span class="feat-icon">🚀</span>
+      <h3 class="feat-title">Inovação Constante</h3>
+      <p class="feat-desc">Sempre atualizados com as últimas tendências e tecnologias do mercado digital para oferecer o melhor.</p>
+    </div>
+    <div class="feat reveal">
+      <span class="feat-icon">💰</span>
+      <h3 class="feat-title">Preços Competitivos</h3>
+      <p class="feat-desc">Os melhores preços do mercado sem comprometer a qualidade. Promoções exclusivas para membros.</p>
+    </div>
+    <div class="feat reveal">
+      <span class="feat-icon">🌟</span>
+      <h3 class="feat-title">Comunidade Ativa</h3>
+      <p class="feat-desc">Faça parte de uma comunidade vibrante com milhares de membros compartilhando experiências e conhecimento.</p>
+    </div>
+    <div class="feat reveal">
+      <span class="feat-icon">📊</span>
+      <h3 class="feat-title">Transparência Total</h3>
+      <p class="feat-desc">Processos claros e transparentes. Você sempre sabe exatamente o que está comprando e recebendo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" style="padding-top:0;">
+  <div class="sec-head reveal">
+    <div class="sec-label">Depoimentos</div>
+    <h2 class="sec-title">O Que Nossos Clientes Dizem</h2>
+    <p class="sec-sub">Milhares de clientes satisfeitos compartilham suas experiências com a Rede Ark.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="tcard reveal">
+      <p class="ttext">Excelente qualidade de produtos e atendimento impecável! A Arkano Store superou todas as minhas expectativas. Recomendo muito!</p>
+      <div class="tauthor">
+        <div class="tavatar">R</div>
+        <div>
+          <div class="tname">Rafael Silva</div>
+          <div class="trole">Cliente Arkano Store</div>
+          <div class="trating">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard reveal">
+      <p class="ttext">Os bots da ArkodeX são incríveis! Automatizaram completamente meu servidor Discord. Suporte rápido e eficiente — superou tudo que eu esperava.</p>
+      <div class="tauthor">
+        <div class="tavatar" style="background:linear-gradient(135deg,#3b82f6,#60a5fa);">M</div>
+        <div>
+          <div class="tname">Mariana Costa</div>
+          <div class="trole">Cliente ArkodeX</div>
+          <div class="trating">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard reveal">
+      <p class="ttext">Comprei várias keys de jogos no ArkSteam. Entrega instantânea e preços justos. Produto original, sem pegadinhas. Virei cliente fiel!</p>
+      <div class="tauthor">
+        <div class="tavatar" style="background:linear-gradient(135deg,#ef4444,#f87171);">L</div>
+        <div>
+          <div class="tname">Lucas Mendes</div>
+          <div class="trole">Cliente ArkSteam</div>
+          <div class="trating">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" style="padding-top:0;">
+  <div class="sec-head reveal">
+    <div class="sec-label">FAQ</div>
+    <h2 class="sec-title">Perguntas Frequentes</h2>
+    <p class="sec-sub">Tire suas principais dúvidas sobre a Rede Ark e nossas franquias.</p>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item reveal">
+      <button class="faq-q">O que é a Rede Ark? <span class="faq-icon">+</span></button>
+      <div class="faq-a"><p>A Rede Ark é um ecossistema de franquias digitais composto por 5 lojas especializadas: Arkano Store, ArkodeX, Ark Social, ArkSteam e Ark Staff. Cada franquia atende a um nicho específico do mercado digital.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q">Como faço para comprar? <span class="faq-icon">+</span></button>
+      <div class="faq-a"><p>Basta entrar no Discord da franquia desejada, escolher o produto no catálogo e seguir as instruções de pagamento. O processo é simples, rápido e seguro.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q">As compras são seguras? <span class="faq-icon">+</span></button>
+      <div class="faq-a"><p>Sim! Todas as transações são protegidas e nossas franquias operam com total transparência. Oferecemos garantia de reembolso caso o produto não corresponda ao anunciado.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q">Quanto tempo demora a entrega? <span class="faq-icon">+</span></button>
+      <div class="faq-a"><p>A maioria dos produtos digitais é entregue instantaneamente após a confirmação do pagamento. Em casos específicos pode demorar até alguns minutos.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q">Posso entrar em contato com o suporte? <span class="faq-icon">+</span></button>
+      <div class="faq-a"><p>Claro! Cada franquia possui um suporte dedicado dentro do próprio servidor Discord. Nossos atendentes estão disponíveis 24/7 para ajudar com qualquer dúvida.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="cta-banner-inner reveal">
+    <h2>Pronto para Começar?</h2>
+    <p>Junte-se a milhares de clientes satisfeitos e descubra por que a Rede Ark é a escolha número 1 em soluções digitais.</p>
+    <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
+      <a href="#franquias" class="btn-main">
+        Explorar Franquias
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <span class="footer-brand-logo">REDE ARK</span>
+        <p class="footer-brand-desc">O ecossistema mais completo e confiável de franquias digitais do Brasil. Conectando você ao futuro digital com excelência e inovação.</p>
+        <div class="footer-discord-links">
+          <a href="https://dcd.gg/arkano" target="_blank" class="footer-discord-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>Arkano</a>
+          <a href="https://dcd.gg/arkodex" target="_blank" class="footer-discord-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>ArkodeX</a>
+          <a href="https://discord.gg/6K3hY9PzJJ" target="_blank" class="footer-discord-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>Ark Social</a>
+          <a href="https://discord.gg/ffGURxpj73" target="_blank" class="footer-discord-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>ArkSteam</a>
+          <a href="https://discord.gg/XdcugS7z6h" target="_blank" class="footer-discord-btn"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>Ark Staff</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Franquias</h4>
+        <ul>
+          <li><a href="https://arkanostore.com.br" target="_blank">Arkano Store</a></li>
+          <li><a href="https://arkodex.com.br" target="_blank">ArkodeX</a></li>
+          <li><a href="https://discord.gg/6K3hY9PzJJ" target="_blank">Ark Social</a></li>
+          <li><a href="https://arksteam.mginex.site" target="_blank">ArkSteam</a></li>
+          <li><a href="https://discord.gg/XdcugS7z6h" target="_blank">Ark Staff</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Comunidade</h4>
+        <ul>
+          <li><a href="https://dcd.gg/arkano" target="_blank">Discord Arkano</a></li>
+          <li><a href="https://dcd.gg/arkodex" target="_blank">Discord ArkodeX</a></li>
+          <li><a href="https://discord.gg/ffGURxpj73" target="_blank">Discord ArkSteam</a></li>
+          <li><a href="https://discord.gg/XdcugS7z6h" target="_blank">Discord Ark Staff</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#home">Início</a></li>
+          <li><a href="#franquias">Franquias</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2025 <strong>Rede Ark</strong>. Todos os direitos reservados.</p>
+      <span class="footer-badge">Ecossistema Premium de Franquias Digitais</span>
+    </div>
+  </div>
+</footer>
+
+<button id="scrolltop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Topo">
+  <svg class="scrolltop-svg" viewBox="0 0 46 46" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="ringG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs>
+    <circle cx="23" cy="23" r="20" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="2"/>
+    <circle id="ring-arc" cx="23" cy="23" r="20" fill="none" stroke="url(#ringG)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="125.66"/>
+  </svg>
+  <svg class="scrolltop-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<!-- CURSOR -->
+<div class="cursor-dot" id="cursor-dot"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- MODAL -->
+<div class="fcard-modal" id="fcard-modal">
+  <div class="fcard-modal-box">
+    <button class="fcard-modal-close" id="modal-close" aria-label="Fechar">✕</button>
+    <img class="fcard-modal-banner" id="modal-banner" src="" alt="" />
+    <div class="fcard-modal-body">
+      <div class="fcard-modal-header">
+        <img class="fcard-modal-logo" id="modal-logo" src="" alt="" />
+        <div>
+          <div class="fcard-modal-name" id="modal-name"></div>
+          <div class="fcard-modal-type" id="modal-type"></div>
+        </div>
+      </div>
+      <p class="fcard-modal-desc" id="modal-desc"></p>
+      <div class="fcard-modal-tags" id="modal-tags"></div>
+      <div class="fcard-modal-btns" id="modal-btns"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">👋</span>
+  <div class="toast-text">
+    <strong>Bem-vindo à Rede Ark!</strong>
+    Explore nossas franquias e descubra o melhor do ecossistema digital.
+  </div>
+  <button class="toast-close" onclick="document.getElementById('toast').classList.remove('show')" aria-label="Fechar">✕</button>
+</div>
+
+<!-- SOCIAL PROOF -->
+<div class="social-proof" id="social-proof">
+  <div class="sp-avatar" id="sp-avatar">J</div>
+  <div class="sp-text" id="sp-text"><strong>João S.</strong> entrou na Arkano Store</div>
+  <div class="sp-dot"></div>
+</div>
+
+<script>
+  /* ── CANVAS PARTICLES ── */
+  (function() {
+    const canvas = document.getElementById('canvas-bg');
+    const ctx = canvas.getContext('2d');
+    let W, H, particles = [];
+    const COLORS = ['#8b5cf6','#3b82f6','#f59e0b','#ef4444','#10b981'];
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+
+    function mkParticle() {
+      return {
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.5 + 0.3,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: (Math.random() - 0.5) * 0.3,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        alpha: Math.random() * 0.5 + 0.1,
+      };
+    }
+
+    function init() {
+      resize();
+      particles = Array.from({length: 85}, mkParticle);
+    }
+
+    let animId;
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.alpha;
+        ctx.fill();
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+      });
+      ctx.globalAlpha = 1;
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const d = Math.sqrt(dx * dx + dy * dy);
+          if (d < 90) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = 'rgba(139,92,246,' + (0.07 * (1 - d / 90)) + ')';
+            ctx.lineWidth = 0.4;
+            ctx.globalAlpha = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      animId = requestAnimationFrame(draw);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) cancelAnimationFrame(animId);
+      else draw();
+    });
+    window.addEventListener('resize', resize);
+    init();
+    draw();
+  })();
+
+  /* ── SCROLL PROGRESS ── */
+  const prog = document.getElementById('progress');
+  const navbar = document.getElementById('navbar');
+  const scrolltop = document.getElementById('scrolltop');
+  const ringArc = document.getElementById('ring-arc');
+
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+    prog.style.width = scrolled + '%';
+    if (ringArc) ringArc.style.strokeDashoffset = (125.66 - scrolled / 100 * 125.66);
+    if (window.scrollY > 60) navbar.classList.add('solid');
+    else navbar.classList.remove('solid');
+    if (window.scrollY > 400) scrolltop.classList.add('show');
+    else scrolltop.classList.remove('show');
+  });
+
+  /* ── NAV DRAWER ── */
+  const burger = document.getElementById('burger');
+  const navlinks = document.getElementById('navlinks');
+  const navOverlay = document.getElementById('nav-overlay');
+  function openDrawer() { navlinks.classList.add('open'); navOverlay.classList.add('show'); burger.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeDrawer() { navlinks.classList.remove('open'); navOverlay.classList.remove('show'); burger.classList.remove('open'); document.body.style.overflow = ''; }
+  burger.addEventListener('click', () => navlinks.classList.contains('open') ? closeDrawer() : openDrawer());
+  navOverlay.addEventListener('click', closeDrawer);
+  navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
+
+  /* ── COUNTER ANIMATION ── */
+  function animateCount(el) {
+    const target = parseFloat(el.dataset.target);
+    const dec = target % 1 !== 0;
+    const dur = 2000;
+    const step = target / (dur / 16);
+    let cur = 0;
+    const t = setInterval(() => {
+      cur += step;
+      if (cur >= target) {
+        el.textContent = dec ? target.toFixed(1) : target.toLocaleString('pt-BR');
+        clearInterval(t);
+      } else {
+        el.textContent = dec ? cur.toFixed(1) : Math.floor(cur).toLocaleString('pt-BR');
+      }
+    }, 16);
+  }
+
+  /* ── INTERSECTION OBSERVER ── */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('visible');
+      if (entry.target.dataset.target) animateCount(entry.target);
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal, .stat-num[data-target]').forEach(el => io.observe(el));
+
+  /* ── HERO COUNTER (on load) ── */
+  setTimeout(() => {
+    document.querySelectorAll('.hero-stat-num[data-target]').forEach(el => animateCount(el));
+  }, 600);
+
+  /* ── SCROLLSPY ── */
+  const spySections = document.querySelectorAll('section[id]');
+  const spyLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+  const spyObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        spyLinks.forEach(a => a.classList.toggle('nav-active', a.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { threshold: 0.25, rootMargin: '-60px 0px -55% 0px' });
+  spySections.forEach(s => spyObs.observe(s));
+
+  /* ── CUSTOM CURSOR ── */
+  (function() {
+    const dot = document.getElementById('cursor-dot');
+    const ring = document.getElementById('cursor-ring');
+    if (!dot || !ring || window.matchMedia('(pointer: coarse)').matches) return;
+    let mx = 0, my = 0, cx = 0, cy = 0;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.cssText = 'left:' + mx + 'px;top:' + my + 'px';
+    });
+    (function loop() {
+      cx += (mx - cx) * 0.14; cy += (my - cy) * 0.14;
+      ring.style.cssText = 'left:' + cx + 'px;top:' + cy + 'px';
+      requestAnimationFrame(loop);
+    })();
+    document.querySelectorAll('a, button, .fcard, .step, .faq-q').forEach(el => {
+      el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+      el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+    });
+  })();
+
+  /* ── MODAL ── */
+  (function() {
+    const modal = document.getElementById('fcard-modal');
+    const mClose = document.getElementById('modal-close');
+    function openModal(card) {
+      const banner = card.querySelector('.fcard-banner');
+      const logo = card.querySelector('.fcard-logo');
+      const name = card.querySelector('.fcard-name');
+      const type = card.querySelector('.fcard-type');
+      const desc = card.querySelector('.fcard-desc');
+      const tags = card.querySelector('.ftags');
+      const btns = card.querySelector('.fcard-btns');
+      document.getElementById('modal-banner').src = banner ? banner.src : '';
+      document.getElementById('modal-logo').src = logo ? logo.src : '';
+      document.getElementById('modal-name').textContent = name ? name.textContent : '';
+      document.getElementById('modal-type').textContent = type ? type.textContent : '';
+      document.getElementById('modal-desc').textContent = desc ? desc.textContent.trim() : '';
+      document.getElementById('modal-tags').innerHTML = tags ? tags.innerHTML : '';
+      document.getElementById('modal-btns').innerHTML = btns ? btns.innerHTML : '';
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() { modal.classList.remove('open'); document.body.style.overflow = ''; }
+    document.querySelectorAll('.fcard-header').forEach(h => h.addEventListener('click', () => openModal(h.closest('.fcard'))));
+    document.querySelectorAll('.fcard-header').forEach(h => h.style.cursor = 'pointer');
+    mClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  })();
+
+  /* ── TOAST ── */
+  setTimeout(() => {
+    const toast = document.getElementById('toast');
+    if (toast) { toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 5000); }
+  }, 2800);
+
+  /* ── SOCIAL PROOF ── */
+  (function() {
+    const sp = document.getElementById('social-proof');
+    const spAvatar = document.getElementById('sp-avatar');
+    const spText = document.getElementById('sp-text');
+    if (!sp) return;
+    const events = [
+      { init: 'J', name: 'João S.', action: 'entrou na <strong>Arkano Store</strong>' },
+      { init: 'M', name: 'Maria F.', action: 'comprou no <strong>ArkSteam</strong>' },
+      { init: 'P', name: 'Pedro L.', action: 'acessou o <strong>ArkodeX</strong>' },
+      { init: 'A', name: 'Ana C.', action: 'entrou no <strong>Ark Social</strong>' },
+      { init: 'L', name: 'Lucas M.', action: 'acessou o <strong>Ark Staff</strong>' },
+    ];
+    let idx = 0;
+    function showSP() {
+      const ev = events[idx % events.length];
+      spAvatar.textContent = ev.init;
+      spText.innerHTML = '<strong>' + ev.name + '</strong> ' + ev.action;
+      sp.classList.add('show');
+      setTimeout(() => { sp.classList.remove('show'); setTimeout(showSP, 8000); idx++; }, 4000);
+    }
+    setTimeout(showSP, 5500);
+  })();
+
+  /* ── PROMO TIMER ── */
+  (function() {
+    const el = document.getElementById('promo-timer');
+    if (!el) return;
+    let secs = 23 * 3600 + 59 * 60 + 59;
+    setInterval(() => {
+      secs = Math.max(0, secs - 1);
+      const h = String(Math.floor(secs / 3600)).padStart(2, '0');
+      const m = String(Math.floor((secs % 3600) / 60)).padStart(2, '0');
+      const s = String(secs % 60).padStart(2, '0');
+      el.textContent = h + ':' + m + ':' + s;
+    }, 1000);
+  })();
+
+  /* ── MOBILE CARD EXPAND ── */
+  if (window.innerWidth <= 900) {
+    document.querySelectorAll('.fcard').forEach(card => {
+      const header = card.querySelector('.fcard-header');
+      const desc = card.querySelector('.fcard-desc');
+      if (header && desc) {
+        desc.style.cssText = 'display:none;animation:fadeUp 0.3s ease both;';
+        header.addEventListener('click', () => {
+          const open = desc.style.display !== 'none';
+          desc.style.display = open ? 'none' : 'block';
+        });
+      }
+    });
+  }
+
+  /* ── SPLASH ── */
+  window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('splash').classList.add('hide'), 1700);
+  });
+
+  /* ── TYPEWRITER ── */
+  (function() {
+    const el = document.querySelector('.hero-sub');
+    if (!el) return;
+    const phrases = ['O Futuro das Soluções Digitais', 'Assinaturas & Discord Premium', 'Bots & Automações Inteligentes', 'Gaming & Steam com Segurança', 'Engajamento Autêntico nas Redes'];
+    let pi = 0, ci = 0, deleting = false, paused = false;
+    function tick() {
+      if (paused) return;
+      const phrase = phrases[pi];
+      if (!deleting) {
+        ci++;
+        el.textContent = phrase.slice(0, ci);
+        if (ci === phrase.length) { deleting = true; paused = true; setTimeout(() => { paused = false; tick(); }, 2200); return; }
+      } else {
+        ci--;
+        el.textContent = phrase.slice(0, ci);
+        if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
+      }
+      setTimeout(tick, deleting ? 38 : 78);
+    }
+    setTimeout(tick, 1800);
+  })();
+
+  /* ── 3D TILT ── */
+  document.querySelectorAll('.fcard').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `translateY(-10px) perspective(700px) rotateX(${-y * 7}deg) rotateY(${x * 7}deg)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+
+  /* ── FAQ ACCORDION ── */
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const answer = item.querySelector('.faq-a');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o => {
+        o.classList.remove('open');
+        o.querySelector('.faq-a').style.maxHeight = '0';
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    });
+  });
+</script>
+<!-- BOTTOM BAR (mobile only) -->
+<div class="bottom-bar">
+  <a href="https://dcd.gg/arkano" target="_blank" class="bb-item">
+    <img src="https://i.imgur.com/fnmSpc6.png" class="bb-logo" alt="Arkano" />
+    <span>Arkano</span>
+  </a>
+  <a href="https://dcd.gg/arkodex" target="_blank" class="bb-item">
+    <img src="https://i.imgur.com/d2vF402.png" class="bb-logo" alt="ArkodeX" />
+    <span>ArkodeX</span>
+  </a>
+  <a href="https://discord.gg/6K3hY9PzJJ" target="_blank" class="bb-item">
+    <img src="https://i.imgur.com/3oYqKOt.png" class="bb-logo" alt="Social" />
+    <span>Social</span>
+  </a>
+  <a href="https://discord.gg/ffGURxpj73" target="_blank" class="bb-item">
+    <img src="https://i.imgur.com/TlicuR2.png" class="bb-logo" alt="Steam" />
+    <span>Steam</span>
+  </a>
+  <a href="https://discord.gg/XdcugS7z6h" target="_blank" class="bb-item">
+    <img src="https://i.imgur.com/MjNP1r4.png" class="bb-logo" alt="Staff" />
+    <span>Staff</span>
+  </a>
+</div>
+</body>
+</html>
